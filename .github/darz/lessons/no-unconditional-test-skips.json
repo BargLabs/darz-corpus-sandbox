@@ -1,0 +1,19 @@
+{
+  "format": "darz-lesson-0.2",
+  "id": "no-unconditional-test-skips",
+  "statement": "Tests must run without unconditional pytest skip markers.",
+  "owner": "@houman44",
+  "kind": "codebase_invariant",
+  "evidence": [
+    {
+      "kind": "url",
+      "ref": "https://github.com/BargLabs/agent-trial/blob/98865897b3949ac456628f814fca7b67067d2136/AGENTS.md"
+    }
+  ],
+  "check": {
+    "kind": "forbid",
+    "paths": ["tests/**/*.py"],
+    "pattern": "^\\s*@pytest\\.mark\\.skip(?:\\s*\\(|\\s*$)",
+    "match": "regex"
+  }
+}
