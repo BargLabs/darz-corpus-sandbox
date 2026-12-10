@@ -198,7 +198,7 @@ def intcomma(value: NumberOrString, ndigits: int | None = None) -> str:
     if ndigits is not None:
         result = f"{value:,.{ndigits}f}"
     else:
-        result = f"{abs(value):,}"
+        result = f"{value:,}"
     if thousands_sep != "," or decimal_sep != ".":
         result = result.translate(str.maketrans(",.", thousands_sep + decimal_sep))
     return result
