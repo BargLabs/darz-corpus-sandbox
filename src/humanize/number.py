@@ -412,22 +412,22 @@ def fractional(value: NumberOrString) -> str:
 
 
 def scientific(value: NumberOrString, precision: int = 2) -> str:
-    """Return number in string scientific notation z.wq x 10ⁿ.
+    """Return number in string scientific notation z.wq × 10ⁿ.
 
     Examples:
         ```pycon
         >>> scientific(float(0.3))
-        '3.00 x 10⁻¹'
+        '3.00 × 10⁻¹'
         >>> scientific(int(500))
-        '5.00 x 10²'
+        '5.00 × 10²'
         >>> scientific(-1000)
-        '-1.00 x 10³'
+        '-1.00 × 10³'
         >>> scientific(1000, 1)
-        '1.0 x 10³'
+        '1.0 × 10³'
         >>> scientific(1000, 3)
-        '1.000 x 10³'
+        '1.000 × 10³'
         >>> scientific("99")
-        '9.90 x 10¹'
+        '9.90 × 10¹'
         >>> scientific("foo")
         'foo'
         >>> scientific(None)
@@ -440,7 +440,7 @@ def scientific(value: NumberOrString, precision: int = 2) -> str:
         precision (int): Number of decimal for first part of the number.
 
     Returns:
-        str: Number in scientific notation z.wq x 10ⁿ.
+        str: Number in scientific notation z.wq × 10ⁿ.
     """
     import math
 
@@ -455,7 +455,7 @@ def scientific(value: NumberOrString, precision: int = 2) -> str:
     part1, part2 = n.split("e")
     # Normalise exponent: int() strips the "+" sign and leading zeros,
     # while preserving "-" and a single "0" for 10⁰.
-    return part1 + " x 10" + str(int(part2)).translate(_SUPERSCRIPT_TRANS)
+    return part1 + " × 10" + str(int(part2)).translate(_SUPERSCRIPT_TRANS)
 
 
 def clamp(
@@ -568,7 +568,7 @@ def metric(value: float, unit: str = "", precision: int = 3) -> str:
     to either leading or trailing zeroes, it falls back to `scientific()`.
     ```pycon
     >>> metric(1e40)
-    '1.00 x 10⁴⁰'
+    '1.00 × 10⁴⁰'
 
     ```
 
