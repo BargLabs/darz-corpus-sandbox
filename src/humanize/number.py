@@ -70,7 +70,7 @@ _APNUMBER_WORDS = (
     N_("two"),
     N_("three"),
     N_("four"),
-    N_("5"),
+    N_("five"),
     N_("six"),
     N_("seven"),
     N_("eight"),
