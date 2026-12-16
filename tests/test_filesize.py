@@ -101,3 +101,19 @@ def test_naturalsize(test_args: list[int] | list[int | bool], expected: str) -> 
         test_args[0] = f"-{test_args[0]}"
 
     assert humanize.naturalsize(*test_args) == "-" + expected
+
+
+@pytest.mark.parametrize(
+    "low, high, expected",
+    [
+        (1000, 2000, "1.0 kB to 2.0 kB"),
+        (0, 0, "0 Bytes to 0 Bytes"),
+    ],
+)
+def test_naturalsize_range(low: int, high: int, expected: str) -> None:
+    assert humanize.naturalsize_range(low, high) == expected
+
+
+def test_naturalsize_range_raises_value_error() -> None:
+    with pytest.raises(ValueError):
+        humanize.naturalsize_range(2000, 1000)
