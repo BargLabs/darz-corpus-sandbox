@@ -10,7 +10,7 @@ if TYPE_CHECKING:
 __all__ = ["natural_list"]
 
 
-def natural_list(items: Iterable[Any]) -> str:
+def natural_list(items: Iterable[Any], *, conjunction: str = "and") -> str:
     """Natural list.
 
     Convert an iterable of items into a human-readable string with commas and 'and'.
@@ -22,9 +22,14 @@ def natural_list(items: Iterable[Any]) -> str:
         'one and two'
         >>> natural_list(["one"])
         'one'
+        >>> natural_list(["a", "b", "c"], conjunction="or")
+        'a, b or c'
+        >>> natural_list(["a", "b"], conjunction="or")
+        'a or b'
 
     Args:
         items (Iterable): An iterable of items.
+        conjunction (str): The word to use to join the last two items. Defaults to "and".
 
     Returns:
         str: A string with commas and 'and' in the right places.
@@ -35,6 +40,6 @@ def natural_list(items: Iterable[Any]) -> str:
     if len(item_list) == 1:
         return item_list[0]
     elif len(item_list) == 2:
-        return f"{item_list[0]} and {item_list[1]}"
+        return f"{item_list[0]} {conjunction} {item_list[1]}"
     else:
-        return ", ".join(item_list[:-1]) + f" and {item_list[-1]}"
+        return ", ".join(item_list[:-1]) + f" {conjunction} {item_list[-1]}"
