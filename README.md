@@ -85,6 +85,10 @@ python3 -m pip install -e .
 '12.3 billion'
 >>> humanize.apnumber(4)
 'four'
+>>> humanize.apnumber(10)
+'ten'
+>>> humanize.apnumber(11)
+'11'
 >>> humanize.apnumber(41)
 '41'
 ```
