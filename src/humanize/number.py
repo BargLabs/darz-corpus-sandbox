@@ -75,6 +75,7 @@ _APNUMBER_WORDS = (
     N_("seven"),
     N_("eight"),
     N_("nine"),
+    N_("ten"),
 )
 
 
@@ -309,7 +310,7 @@ def apnumber(value: NumberOrString) -> str:
       >>> apnumber(5)
       'five'
       >>> apnumber(10)
-      '10'
+      'ten'
       >>> apnumber("7")
       'seven'
       >>> apnumber("foo")
@@ -323,7 +324,7 @@ def apnumber(value: NumberOrString) -> str:
         value (int, float, str): Integer to convert.
 
     Returns:
-        str: For numbers 0-9, the number spelled out. Otherwise, the number. This always
+        str: For numbers 0-10, the number spelled out. Otherwise, the number. This always
             returns a string unless the value was not `int`-able, then `str(value)`
             is returned.
     """
@@ -335,7 +336,7 @@ def apnumber(value: NumberOrString) -> str:
         value = int(value)
     except (TypeError, ValueError):
         return str(value)
-    if not 0 <= value < 10:
+    if not 0 <= value < 11:
         return str(value)
     return _(_APNUMBER_WORDS[value])
 

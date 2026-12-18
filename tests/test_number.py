@@ -198,7 +198,7 @@ def test_intword_rounding_rollover() -> None:
         (4, "four"),
         (5, "five"),
         (9, "nine"),
-        (10, "10"),
+        (10, "ten"),
         ("7", "seven"),
         (None, "None"),
         (math.nan, "NaN"),
