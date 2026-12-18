@@ -25,7 +25,14 @@ import humanize
         ([{"one": 1, "two": 2}.keys()], "one and two"),
         ([(x for x in ["one", "two", "three"])], "one, two and three"),
         ([range(1, 4)], "1, 2 and 3"),
+        # conjunction="or" tests
+        ([["a", "b", "c"], {"conjunction": "or"}], "a, b or c"),
+        ([["a", "b"], {"conjunction": "or"}], "a or b"),
+        ([["a"], {"conjunction": "or"}], "a"),
+        ([[], {"conjunction": "or"}], ""),
     ],
 )
 def test_natural_list(test_args: Iterable[Any], expected: str) -> None:
-    assert humanize.natural_list(*test_args) == expected
+    args = test_args[0]
+    kwargs = test_args[1] if len(test_args) > 1 else {}
+    assert humanize.natural_list(args, **kwargs) == expected
