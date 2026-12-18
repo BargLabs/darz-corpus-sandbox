@@ -212,13 +212,13 @@ def signed_intcomma(value: NumberOrString) -> str:
     Examples:
         ```pycon
         >>> signed_intcomma(1234)
-        "+1,234"
+        '+1,234'
         >>> signed_intcomma(-1234)
-        "-1,234"
+        '-1,234'
         >>> signed_intcomma(0)
-        "0"
+        '0'
         >>> signed_intcomma("1234")
-        "+1,234"
+        '+1,234'
 
         ```
 
