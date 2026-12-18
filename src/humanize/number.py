@@ -204,6 +204,38 @@ def intcomma(value: NumberOrString, ndigits: int | None = None) -> str:
     return result
 
 
+def signed_intcomma(value: NumberOrString) -> str:
+    """Converts an integer to a string containing commas every three digits, with an explicit sign.
+
+    Like `intcomma`, but always includes a sign prefix for non-zero values.
+
+    Examples:
+        ```pycon
+        >>> signed_intcomma(1234)
+        "+1,234"
+        >>> signed_intcomma(-1234)
+        "-1,234"
+        >>> signed_intcomma(0)
+        "0"
+        >>> signed_intcomma("1234")
+        "+1,234"
+
+        ```
+
+    Args:
+        value (int, str): Integer or string holding an integer to convert.
+
+    Returns:
+        str: String containing commas every three digits with an explicit sign.
+    """
+    result = intcomma(value)
+    if result == "0":
+        return result
+    if result.startswith("-"):
+        return result
+    return "+" + result
+
+
 powers = [10**x for x in (3, 6, 9, 12, 15, 18, 21, 24, 27, 30, 33, 100)]
 human_powers = (
     NS_("thousand", "thousand"),

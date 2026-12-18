@@ -377,3 +377,16 @@ def test_clamp(test_args: list[typing.Any], expected: str) -> None:
 )
 def test_metric(test_args: list[typing.Any], expected: str) -> None:
     assert humanize.metric(*test_args) == expected
+
+
+@pytest.mark.parametrize(
+    "test_input, expected",
+    [
+        (1234, "+1,234"),
+        (-1234, "-1,234"),
+        (0, "0"),
+        ("1234", "+1,234"),
+    ],
+)
+def test_signed_intcomma(test_input: int | str, expected: str) -> None:
+    assert humanize.signed_intcomma(test_input) == expected

@@ -23,6 +23,7 @@ from humanize.number import (
     metric,
     ordinal,
     scientific,
+    signed_intcomma,
 )
 from humanize.time import (
     naturaldate,
@@ -54,5 +55,6 @@ __all__ = [
     "ordinal",
     "precisedelta",
     "scientific",
+    "signed_intcomma",
     "thousands_separator",
 ]
