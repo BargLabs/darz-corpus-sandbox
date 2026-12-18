@@ -109,3 +109,33 @@ def naturalsize(
     space = "" if gnu else " "
     ret: str = format % (bytes_ / (base**exp)) + space + _(suffix[exp - 1])
     return ret
+
+
+def naturalsize_range(low: float | str, high: float | str) -> str:
+    """Format a range of bytes as human-readable filesize.
+
+    Returns the two sizes formatted by `naturalsize` with its default arguments,
+    joined by ` to `.
+
+    Examples:
+        ```pycon
+        >>> naturalsize_range(1000, 2000)
+        '1.0 kB to 2.0 kB'
+        >>> naturalsize_range(0, 0)
+        '0 Bytes to 0 Bytes'
+
+        ```
+
+    Args:
+        low (int, float, str): Lower bound of the range.
+        high (int, float, str): Upper bound of the range.
+
+    Returns:
+        str: Human readable representation of a filesize range.
+
+    Raises:
+        ValueError: If `low` is greater than `high`.
+    """
+    if float(low) > float(high):
+        raise ValueError("low must not be greater than high")
+    return f"{naturalsize(low)} to {naturalsize(high)}"
